@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이준범 | About Me</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ==================== 1. Header / Navigation ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">
+          <i class="fa-solid fa-water"></i>
+        </span>
+        <span>About Me</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#interests">취향·관심사</a>
+        <a href="#highlights">근황</a>
+        <a href="#contact">연락</a>
+        <a href="guestbook.html" class="nav-pill nav-pill-outline">방명록</a>
+        <a href="signup.html" class="nav-pill">회원가입</a>
+      </nav>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="#about" class="mobile-link">소개</a>
+      <a href="#interests" class="mobile-link">취향·관심사</a>
+      <a href="#highlights" class="mobile-link">근황</a>
+      <a href="#contact" class="mobile-link">연락</a>
+      <a href="guestbook.html" class="mobile-link mobile-link-accent">방명록</a>
+      <a href="signup.html" class="mobile-link mobile-link-accent">회원가입</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. Hero Section ==================== -->
+    <section class="hero-section">
+      <div class="section-overlay overlay-hero"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>경남대학교 컴퓨터공학부</span>
+        </div>
+
+        <h1 class="hero-title">안녕하세요, 이준범입니다.</h1>
+
+        <p class="hero-subtitle">
+          놀러 다니고 맛있는 거 먹는 걸 좋아합니다.
+        </p>
+
+        <div class="hero-tags">
+          <span class="hero-tag"># 컴퓨터공학부</span>
+          <span class="hero-tag"># 4학년</span>
+          <span class="hero-tag"># 여행</span>
+          <span class="hero-tag"># 맛집</span>
+        </div>
+
+        <div class="hero-cta-wrap">
+          <a href="#about" class="hero-cta">
+            <span>더 알아보기</span>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <a href="guestbook.html" class="hero-cta hero-cta-secondary">
+            <i class="fa-solid fa-book-open"></i>
+            <span>방명록으로</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. About Me Section ==================== -->
+    <section id="about" class="content-section">
+      <div class="section-overlay overlay-light"></div>
+
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-user"></i>
+            <span>ABOUT ME</span>
+          </div>
+          <h2 class="section-title">소개</h2>
+          <p class="section-desc">저에 대한 간단한 프로필과 이야기입니다.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- 기본 정보 카드 -->
+          <div class="glass-card profile-card">
+            <div class="profile-top">
+              <div class="profile-avatar">
+                <i class="fa-solid fa-face-smile"></i>
+              </div>
+              <div>
+                <h3 class="profile-name">이준범</h3>
+                <p class="profile-dept">경남대학교 컴퓨터공학부</p>
+              </div>
+            </div>
+
+            <ul class="profile-info-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span>경남 김해</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>컴퓨터공학부 4학년</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-heart"></i>
+                <span>여행, 맛집 탐방, 카페</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 자기소개 본문 카드 -->
+          <div class="glass-card bio-card">
+            <div class="bio-body">
+              <span class="hello-badge">Hello!</span>
+              <h3 class="bio-headline">
+                새로운 곳을 경험하고, 좋은 기억을 오래 남기는 편입니다.
+              </h3>
+              <p class="bio-text">
+                <!-- 이 부분을 본인만의 이야기로 자유롭게 수정해 보세요 -->
+                경남대학교에서 컴퓨터공학을 전공하고 있습니다.
+                바쁜 일상 속에서도 틈틈이 드라이브를 떠나거나 맛있는 음식을 찾아다니며 에너지를 채우는 시간을 가장 좋아합니다.
+              </p>
+            </div>
+
+            <div class="bio-stats">
+              <div class="stat-box">
+                <p class="stat-label">MBTI</p>
+                <p class="stat-value">ISFP</p>
+              </div>
+              <div class="stat-box">
+                <p class="stat-label">요즘 한마디</p>
+                <p class="stat-value">가끔은 쉬어가자</p>
+              </div>
+              <div class="stat-box">
+                <p class="stat-label">좋아하는 계절</p>
+                <p class="stat-value">가을</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. Interests Section ==================== -->
+    <section id="interests" class="content-section">
+      <div class="section-overlay overlay-dark"></div>
+
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-compass"></i>
+            <span>INTERESTS</span>
+          </div>
+          <h2 class="section-title">취향·관심사</h2>
+          <p class="section-desc">평소에 즐기고 시간을 쏟는 것들입니다.</p>
+        </div>
+
+        <div class="interests-grid">
+          <div class="glass-card interest-card">
+            <span class="interest-icon icon-sky">
+              <i class="fa-solid fa-plane"></i>
+            </span>
+            <h3 class="interest-title">여행 &amp; 나들이</h3>
+            <p class="interest-text">
+              탁 트인 하늘과 풍경을 보러 떠나는 걸 좋아합니다. 기억에 남는 장소는 사진으로 남겨두는 편입니다.
+            </p>
+          </div>
+
+          <div class="glass-card interest-card">
+            <span class="interest-icon icon-amber">
+              <i class="fa-solid fa-bowl-food"></i>
+            </span>
+            <h3 class="interest-title">맛집 &amp; 카페</h3>
+            <p class="interest-text">
+              숨은 맛집을 찾아가거나 분위기 좋은 카페에서 여유를 보내며 맛있는 한 끼를 즐깁니다.
+            </p>
+          </div>
+
+          <div class="glass-card interest-card">
+            <span class="interest-icon icon-emerald">
+              <i class="fa-solid fa-person-walking"></i>
+            </span>
+            <h3 class="interest-title">건강관리</h3>
+            <p class="interest-text">
+              여유롭게 산책하거나 가벼운 운동으로 몸을 움직이며 기분 전환하고 체력을 챙기는 걸 좋아합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Highlights / Now Section ==================== -->
+    <section id="highlights" class="content-section">
+      <div class="section-overlay overlay-light"></div>
+
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>NOW &amp; FUTURE</span>
+          </div>
+          <h2 class="section-title">근황·미래</h2>
+          <p class="section-desc">지금 집중하고 있는 일과 앞으로 해보고 싶은 것들입니다.</p>
+        </div>
+
+        <div class="glass-card highlights-card">
+          <div class="highlights-grid">
+            <div class="highlights-col">
+              <h3 class="highlights-heading">
+                <i class="fa-solid fa-bolt"></i>
+                <span>요즘 집중하고 있는 것</span>
+              </h3>
+              <ul class="highlights-list">
+                <li>
+                  <span class="bullet-dot dot-ocean"></span>
+                  <span>졸업 준비 및 진로·취업 준비하기</span>
+                </li>
+                <li>
+                  <span class="bullet-dot dot-ocean"></span>
+                  <span>가고 싶은 여행지를 가기 위한 경비 모으기</span>
+                </li>
+                <li>
+                  <span class="bullet-dot dot-ocean"></span>
+                  <span>틈틈이 맛있는 거 먹으며 스트레스 풀기</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="highlights-col">
+              <h3 class="highlights-heading">
+                <i class="fa-solid fa-list-check"></i>
+                <span>해보고 싶은 것</span>
+              </h3>
+              <ul class="highlights-list">
+                <li>
+                  <span class="bullet-dot dot-sky"></span>
+                  <span>가고 싶었던 국내·해외 여행지 다녀오기</span>
+                </li>
+                <li>
+                  <span class="bullet-dot dot-sky"></span>
+                  <span>나만의 맛집 지도 채워 나가기</span>
+                </li>
+                <li>
+                  <span class="bullet-dot dot-sky"></span>
+                  <span>꾸준히 운동하고 건강한 루틴 만들기</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. Contact / Footer Section ==================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner">
+      <h3 class="footer-title">Contact</h3>
+      <p class="footer-desc">새로운 인연과 흥미로운 대화는 언제든 환영합니다.</p>
+
+      <div class="footer-actions">
+        <button
+          type="button"
+          id="copyEmailBtn"
+          class="email-copy-btn"
+          title="클릭하여 이메일 복사"
+        >
+          <i class="fa-solid fa-envelope email-icon"></i>
+          <span id="emailText">happy5031902@gmail.com</span>
+          <i id="copyIcon" class="fa-regular fa-copy copy-icon"></i>
+        </button>
+      </div>
+
+      <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
+      <div class="footer-copyright">
+        © 2026 이준범. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
