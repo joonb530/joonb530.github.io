@@ -1,5 +1,5 @@
 // Apps Script 웹 앱 주소 (signup.js와 동일한 배포 URL을 붙여 넣는다)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpE8p5nhdzidjzLXkKufvp0GT6ivSSY1fKDl6EHWc6uTkTji1fy0Rb96dBTkuKWNr0/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1yCjvUiS7X78rsrE4ko-cMm2wBYJkpM7ZSA2qvjohATrLVPs9wwivtUf2rwWMvcXU/exec';
 const SESSION_KEY = 'aboutme_guestbook_member';
 
 let currentMember = null;

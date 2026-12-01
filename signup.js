@@ -1,5 +1,5 @@
 // Apps Script 웹 앱 주소 (배포 후 받은 URL로 바꿔 넣는다)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpE8p5nhdzidjzLXkKufvp0GT6ivSSY1fKDl6EHWc6uTkTji1fy0Rb96dBTkuKWNr0/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1yCjvUiS7X78rsrE4ko-cMm2wBYJkpM7ZSA2qvjohATrLVPs9wwivtUf2rwWMvcXU/exec';
 
 function isValidId(value) {
   return /^[a-z0-9]{4,12}$/.test(value);
