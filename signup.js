@@ -1,8 +1,12 @@
 // Apps Script 웹 앱 주소 (배포 후 받은 URL로 바꿔 넣는다)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9b6PN070cIV59xBUrRbHl3j3ycCulev5TISO8PnnFhPx-betPqCwPibOP64NyBtrN/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpE8p5nhdzidjzLXkKufvp0GT6ivSSY1fKDl6EHWc6uTkTji1fy0Rb96dBTkuKWNr0/exec';
 
 function isValidId(value) {
   return /^[a-z0-9]{4,12}$/.test(value);
+}
+
+function isValidPassword(value) {
+  return /^\S{6,20}$/.test(value);
 }
 
 function isValidEmail(value) {
@@ -26,6 +30,8 @@ $(function () {
     }
 
     const userid = $('#userid').val().trim();
+    const password = $('#password').val();
+    const passwordConfirm = $('#password-confirm').val();
     const name = $('#name').val().trim();
     const email = $('#email').val().trim();
     const consent = $('#consent').is(':checked');
@@ -34,6 +40,16 @@ $(function () {
     if (!isValidId(userid)) {
       setSaveMessage('아이디는 영문 소문자와 숫자 4~12자로 입력하세요.', 'error');
       $('#userid').trigger('focus');
+      return;
+    }
+    if (!isValidPassword(password)) {
+      setSaveMessage('비밀번호는 공백 없이 6~20자로 입력하세요.', 'error');
+      $('#password').trigger('focus');
+      return;
+    }
+    if (password !== passwordConfirm) {
+      setSaveMessage('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.', 'error');
+      $('#password-confirm').trigger('focus');
       return;
     }
     if (name === '' || name.length > 20) {
@@ -59,7 +75,14 @@ $(function () {
       method: 'POST',
       // text/plain을 쓰면 브라우저의 사전 확인(preflight) 없이 바로 전송된다
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ userid: userid, name: name, email: email, consent: consent })
+      body: JSON.stringify({
+        action: 'signup',
+        userid: userid,
+        password: password,
+        name: name,
+        email: email,
+        consent: consent
+      })
     })
       .then(function (res) { return res.json(); })
       .then(function (result) {

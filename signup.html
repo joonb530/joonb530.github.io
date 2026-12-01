@@ -93,6 +93,37 @@
             </div>
 
             <div class="form-group">
+              <label for="password" class="form-label">
+                <i class="fa-solid fa-lock"></i>
+                <span>비밀번호</span>
+                <span class="form-hint">공백 없이 6~20자</span>
+              </label>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                maxlength="20"
+                autocomplete="new-password"
+                placeholder="비밀번호를 입력하세요"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="password-confirm" class="form-label">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>비밀번호 확인</span>
+              </label>
+              <input
+                type="password"
+                id="password-confirm"
+                class="form-input"
+                maxlength="20"
+                autocomplete="new-password"
+                placeholder="비밀번호를 한 번 더 입력하세요"
+              >
+            </div>
+
+            <div class="form-group">
               <label for="name" class="form-label">
                 <i class="fa-solid fa-user"></i>
                 <span>이름</span>
@@ -126,7 +157,7 @@
               <input type="checkbox" id="consent" class="consent-checkbox">
               <label for="consent" class="consent-label">
                 개인정보 수집·이용에 동의합니다.
-                <span class="consent-detail">(수집 항목: 아이디, 이름, 이메일 / 보관 기간: 회원 탈퇴 시까지)</span>
+                <span class="consent-detail">(수집 항목: 아이디, 비밀번호, 이름, 이메일 / 보관 기간: 회원 탈퇴 시까지)</span>
               </label>
             </div>
 
@@ -139,10 +170,6 @@
           </form>
 
           <div class="signup-card-footer">
-            <p class="signup-notice">
-              <i class="fa-solid fa-circle-info"></i>
-              <span>비밀번호는 이 예제에서 수집하지 않습니다. 실습에는 가상의 정보만 입력하세요.</span>
-            </p>
             <div class="signup-footer-links">
               <a href="index.html" class="back-home-link">
                 <i class="fa-solid fa-arrow-left"></i>

@@ -1,5 +1,5 @@
 // Apps Script 웹 앱 주소 (signup.js와 동일한 배포 URL을 붙여 넣는다)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9b6PN070cIV59xBUrRbHl3j3ycCulev5TISO8PnnFhPx-betPqCwPibOP64NyBtrN/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpE8p5nhdzidjzLXkKufvp0GT6ivSSY1fKDl6EHWc6uTkTji1fy0Rb96dBTkuKWNr0/exec';
 const SESSION_KEY = 'aboutme_guestbook_member';
 
 let currentMember = null;
@@ -21,7 +21,7 @@ function loadSavedMember() {
     const raw = sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.userid && parsed.email && parsed.name) {
+    if (parsed && parsed.userid && parsed.password && parsed.name) {
       return parsed;
     }
   } catch (ignore) {}
@@ -222,7 +222,7 @@ $(function () {
     fetchPosts();
   });
 
-  // 회원 로그인 (구글 스프레드시트 members 시트와 대조)
+  // 회원 로그인 (아이디 + 비밀번호 확인)
   $('#login-form').on('submit', function (e) {
     e.preventDefault();
 
@@ -233,17 +233,17 @@ $(function () {
     }
 
     const userid = $('#login-userid').val().trim();
-    const email = $('#login-email').val().trim();
+    const password = $('#login-password').val();
 
-    if (!userid || !email) {
-      setStatusMessage($msg, '아이디와 이메일을 모두 입력해 주세요.', 'error');
+    if (!userid || !password) {
+      setStatusMessage($msg, '아이디와 비밀번호를 모두 입력해 주세요.', 'error');
       return;
     }
 
     $('#login-btn').prop('disabled', true);
     setStatusMessage($msg, '회원 정보를 확인하는 중입니다...', 'loading');
 
-    postToServer({ action: 'login', userid: userid, email: email })
+    postToServer({ action: 'login', userid: userid, password: password })
       .then(function (result) {
         if (!result.ok || !result.member) {
           setStatusMessage($msg, result.message || '로그인에 실패했습니다.', 'error');
@@ -252,7 +252,7 @@ $(function () {
         saveMember({
           userid: result.member.userid,
           name: result.member.name,
-          email: email
+          password: password
         });
         setStatusMessage($msg, '', '');
         $('#login-form')[0].reset();
@@ -296,7 +296,7 @@ $(function () {
     postToServer({
       action: 'addPost',
       userid: currentMember.userid,
-      email: currentMember.email,
+      password: currentMember.password,
       content: content
     })
       .then(function (result) {
@@ -328,7 +328,7 @@ $(function () {
     postToServer({
       action: 'deletePost',
       userid: currentMember.userid,
-      email: currentMember.email,
+      password: currentMember.password,
       postId: postId
     })
       .then(function (result) {
@@ -370,7 +370,7 @@ $(function () {
     postToServer({
       action: 'addComment',
       userid: currentMember.userid,
-      email: currentMember.email,
+      password: currentMember.password,
       postId: postId,
       content: content
     })
@@ -402,7 +402,7 @@ $(function () {
     postToServer({
       action: 'deleteComment',
       userid: currentMember.userid,
-      email: currentMember.email,
+      password: currentMember.password,
       commentId: commentId
     })
       .then(function (result) {
