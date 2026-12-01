@@ -35,6 +35,7 @@ function saveMember(member) {
   } else {
     sessionStorage.removeItem(SESSION_KEY);
   }
+  window.dispatchEvent(new Event('aboutme:auth-changed'));
 }
 
 function updateAuthUI() {
@@ -211,6 +212,20 @@ $(function () {
   currentMember = loadSavedMember();
   updateAuthUI();
   fetchPosts();
+
+  // 헤더 로그아웃 버튼 클릭 시 방명록 화면도 즉시 동기화
+  window.addEventListener('aboutme:auth-changed', function () {
+    const latest = loadSavedMember();
+    const prevId = currentMember ? currentMember.userid : '';
+    const nextId = latest ? latest.userid : '';
+    if (prevId !== nextId) {
+      currentMember = latest;
+      if (!currentMember) {
+        setStatusMessage($('#post-msg'), '', '');
+      }
+      updateAuthUI();
+    }
+  });
 
   // 글자 수 카운터
   $('#post-content').on('input', function () {

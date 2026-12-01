@@ -160,10 +160,16 @@ textarea {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.15rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--slate-700);
+}
+
+.desktop-nav a,
+.desktop-nav button,
+.desktop-nav .nav-user-badge {
+  white-space: nowrap;
 }
 
 .desktop-nav a {
@@ -202,6 +208,46 @@ textarea {
   background-color: var(--ocean-600);
   border-color: var(--ocean-600);
   color: #ffffff;
+}
+
+.desktop-nav .nav-pill-ghost {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+  box-shadow: none;
+}
+
+.desktop-nav .nav-pill-ghost:hover,
+.desktop-nav .nav-pill-ghost.is-active {
+  background-color: var(--ocean-50);
+  border-color: var(--ocean-300);
+  color: var(--ocean-700);
+}
+
+.desktop-nav .nav-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  background-color: var(--ocean-50);
+  border: 1px solid var(--ocean-200);
+  color: var(--ocean-700);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.desktop-nav .nav-logout-btn {
+  border: 1px solid var(--slate-200);
+  background-color: #ffffff;
+  color: var(--slate-700);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.desktop-nav .nav-logout-btn:hover {
+  background-color: var(--slate-100);
+  color: var(--slate-900);
 }
 
 .mobile-menu-btn {
@@ -252,6 +298,42 @@ textarea {
 .mobile-link-accent {
   color: var(--ocean-600);
   font-weight: 700;
+}
+
+.mobile-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.mobile-user-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--slate-700);
+}
+
+.mobile-user-text i {
+  color: var(--ocean-600);
+}
+
+.mobile-logout-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--slate-200);
+  background-color: #ffffff;
+  color: var(--slate-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-logout-btn:hover {
+  background-color: var(--slate-100);
 }
 
 /* ==================== Section Overlays & Layout ==================== */
@@ -1593,4 +1675,45 @@ textarea {
   .highlights-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+/* ==================== Login Page Already-Logged-In Box ==================== */
+.login-already-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.login-already-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background-color: var(--emerald-100);
+  color: var(--emerald-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.login-already-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.login-already-desc {
+  font-size: 0.8125rem;
+  color: var(--slate-600);
+}
+
+.login-already-actions {
+  width: 100%;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }

@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const SESSION_KEY = 'aboutme_guestbook_member';
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -7,7 +8,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyFeedback = document.getElementById('copyFeedback');
   const copyIcon = document.getElementById('copyIcon');
 
-  // 모바일 메뉴 열기/닫기
+  // ==================== 공통 헤더 로그인 상태 동기화 ====================
+  function getStoredMember() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.userid && parsed.password && parsed.name) {
+        return parsed;
+      }
+    } catch (ignore) {}
+    return null;
+  }
+
+  function updateHeaderAuthUI() {
+    const member = getStoredMember();
+    const guestEls = document.querySelectorAll('.auth-guest-only');
+    const memberEls = document.querySelectorAll('.auth-member-only');
+    const nameEls = document.querySelectorAll('.nav-user-name');
+
+    if (member) {
+      guestEls.forEach((el) => el.classList.add('is-hidden'));
+      memberEls.forEach((el) => el.classList.remove('is-hidden'));
+      nameEls.forEach((el) => {
+        el.textContent = member.name;
+      });
+    } else {
+      guestEls.forEach((el) => el.classList.remove('is-hidden'));
+      memberEls.forEach((el) => el.classList.add('is-hidden'));
+      nameEls.forEach((el) => {
+        el.textContent = '';
+      });
+    }
+  }
+
+  document.querySelectorAll('.nav-logout-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      updateHeaderAuthUI();
+      window.dispatchEvent(new Event('aboutme:auth-changed'));
+      if (mobileMenu) {
+        mobileMenu.classList.remove('is-open');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  window.addEventListener('aboutme:auth-changed', updateHeaderAuthUI);
+  updateHeaderAuthUI();
+
+  // ==================== 모바일 메뉴 열기/닫기 ====================
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = mobileMenu.classList.toggle('is-open');
@@ -22,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 이메일 복사 기능
+  // ==================== 이메일 복사 기능 ====================
   let feedbackTimer = null;
 
   function copyEmail() {

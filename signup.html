@@ -34,7 +34,13 @@
         <a href="index.html#highlights">근황</a>
         <a href="index.html#contact">연락</a>
         <a href="guestbook.html" class="nav-pill nav-pill-outline">방명록</a>
-        <a href="signup.html" class="nav-pill is-active" aria-current="page">회원가입</a>
+        <a href="login.html" class="nav-pill nav-pill-ghost auth-guest-only">로그인</a>
+        <a href="signup.html" class="nav-pill is-active auth-guest-only" aria-current="page">회원가입</a>
+        <span class="nav-user-badge auth-member-only is-hidden">
+          <i class="fa-solid fa-user"></i>
+          <span class="nav-user-name"></span>
+        </span>
+        <button type="button" class="nav-pill nav-logout-btn auth-member-only is-hidden">로그아웃</button>
       </nav>
 
       <button
@@ -55,7 +61,15 @@
       <a href="index.html#highlights" class="mobile-link">근황</a>
       <a href="index.html#contact" class="mobile-link">연락</a>
       <a href="guestbook.html" class="mobile-link mobile-link-accent">방명록</a>
-      <a href="signup.html" class="mobile-link mobile-link-accent" aria-current="page">회원가입</a>
+      <a href="login.html" class="mobile-link mobile-link-accent auth-guest-only">로그인</a>
+      <a href="signup.html" class="mobile-link mobile-link-accent auth-guest-only" aria-current="page">회원가입</a>
+      <div class="mobile-user-row auth-member-only is-hidden">
+        <span class="mobile-user-text">
+          <i class="fa-solid fa-user"></i>
+          <strong class="nav-user-name"></strong>님 로그인 중
+        </span>
+        <button type="button" class="mobile-logout-btn nav-logout-btn">로그아웃</button>
+      </div>
     </div>
   </header>
 
@@ -171,9 +185,9 @@
 
           <div class="signup-card-footer">
             <div class="signup-footer-links">
-              <a href="index.html" class="back-home-link">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>소개 페이지로</span>
+              <a href="login.html" class="back-home-link">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>이미 계정이 있으신가요? 로그인</span>
               </a>
               <a href="guestbook.html" class="back-home-link">
                 <i class="fa-solid fa-book-open"></i>
@@ -213,7 +227,7 @@
     </div>
   </footer>
 
-  <!-- 순서: jQuery → 가입 처리 → 공통 UI(모바일 메뉴·이메일 복사) -->
+  <!-- 순서: jQuery → 가입 처리 → 공통 UI(헤더 로그인 상태·모바일 메뉴·이메일 복사) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="signup.js"></script>
   <script src="script.js"></script>

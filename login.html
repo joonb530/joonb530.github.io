@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 | 이준범</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS (index.html과 공통 사용) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ==================== 1. Header / Navigation ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">
+          <i class="fa-solid fa-water"></i>
+        </span>
+        <span>About Me</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="index.html#about">소개</a>
+        <a href="index.html#interests">취향·관심사</a>
+        <a href="index.html#highlights">근황</a>
+        <a href="index.html#contact">연락</a>
+        <a href="guestbook.html" class="nav-pill nav-pill-outline">방명록</a>
+        <a href="login.html" class="nav-pill nav-pill-ghost is-active auth-guest-only" aria-current="page">로그인</a>
+        <a href="signup.html" class="nav-pill auth-guest-only">회원가입</a>
+        <span class="nav-user-badge auth-member-only is-hidden">
+          <i class="fa-solid fa-user"></i>
+          <span class="nav-user-name"></span>
+        </span>
+        <button type="button" class="nav-pill nav-logout-btn auth-member-only is-hidden">로그아웃</button>
+      </nav>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.html#about" class="mobile-link">소개</a>
+      <a href="index.html#interests" class="mobile-link">취향·관심사</a>
+      <a href="index.html#highlights" class="mobile-link">근황</a>
+      <a href="index.html#contact" class="mobile-link">연락</a>
+      <a href="guestbook.html" class="mobile-link mobile-link-accent">방명록</a>
+      <a href="login.html" class="mobile-link mobile-link-accent auth-guest-only" aria-current="page">로그인</a>
+      <a href="signup.html" class="mobile-link mobile-link-accent auth-guest-only">회원가입</a>
+      <div class="mobile-user-row auth-member-only is-hidden">
+        <span class="mobile-user-text">
+          <i class="fa-solid fa-user"></i>
+          <strong class="nav-user-name"></strong>님 로그인 중
+        </span>
+        <button type="button" class="mobile-logout-btn nav-logout-btn">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. Login Section ==================== -->
+  <main>
+    <section class="signup-section">
+      <div class="section-overlay overlay-light"></div>
+
+      <div class="signup-container">
+        <div class="section-header signup-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>LOGIN</span>
+          </div>
+          <h1 class="section-title">로그인</h1>
+          <p class="section-desc">회원 아이디와 비밀번호로 로그인하고 방명록에 참여해 보세요.</p>
+        </div>
+
+        <div class="glass-card signup-card">
+          <!-- 로그인 전 폼 -->
+          <form id="page-login-form" class="signup-form" novalidate>
+            <div class="form-group">
+              <label for="userid" class="form-label">
+                <i class="fa-solid fa-id-badge"></i>
+                <span>아이디</span>
+              </label>
+              <input
+                type="text"
+                id="userid"
+                class="form-input"
+                maxlength="12"
+                autocomplete="username"
+                placeholder="아이디를 입력하세요"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">
+                <i class="fa-solid fa-lock"></i>
+                <span>비밀번호</span>
+              </label>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                maxlength="20"
+                autocomplete="current-password"
+                placeholder="비밀번호를 입력하세요"
+              >
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="submit-btn">
+              <span>로그인</span>
+              <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+
+            <p id="login-msg" class="form-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- 이미 로그인된 상태 안내 -->
+          <div id="already-logged-in" class="login-already-box is-hidden">
+            <div class="login-already-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <p class="login-already-title">
+              <strong id="loggedInName"></strong>님 (<span id="loggedInId"></span>)으로 로그인되어 있습니다.
+            </p>
+            <p class="login-already-desc">지금 바로 방명록에서 글과 댓글을 작성할 수 있습니다.</p>
+            <div class="login-already-actions">
+              <a href="guestbook.html" class="submit-btn">
+                <span>방명록으로 이동</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <button type="button" id="page-logout-btn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>로그아웃</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="signup-card-footer">
+            <div class="signup-footer-links">
+              <a href="signup.html" class="back-home-link">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>아직 회원이 아니신가요? 회원가입</span>
+              </a>
+              <a href="index.html" class="back-home-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>소개 페이지로</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. Contact / Footer Section ==================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner">
+      <h3 class="footer-title">Contact</h3>
+      <p class="footer-desc">새로운 인연과 흥미로운 대화는 언제든 환영합니다.</p>
+
+      <div class="footer-actions">
+        <button
+          type="button"
+          id="copyEmailBtn"
+          class="email-copy-btn"
+          title="클릭하여 이메일 복사"
+        >
+          <i class="fa-solid fa-envelope email-icon"></i>
+          <span id="emailText">happy5031902@gmail.com</span>
+          <i id="copyIcon" class="fa-regular fa-copy copy-icon"></i>
+        </button>
+      </div>
+
+      <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
+      <div class="footer-copyright">
+        © 2026 이준범. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 순서: jQuery → 로그인 처리 → 공통 UI(헤더 로그인 상태·모바일 메뉴·이메일 복사) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="login.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
